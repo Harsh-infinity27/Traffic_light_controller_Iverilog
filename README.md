@@ -16,7 +16,6 @@ The project focuses on digital logic design, sequential circuit implementation, 
 - Icarus Verilog
 - GTKWave
 - Visual Studio Code
-- Ubuntu Linux
 
 ## Design Methodology
 The controller is implemented using an FSM architecture. The design consists of:
