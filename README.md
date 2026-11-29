@@ -28,11 +28,28 @@ A Verilog testbench was developed to verify the controller's behaviour under dif
 
 Simulation was performed using Icarus Verilog, and signal waveforms were analysed using GTKWave.
 
+## Simulation Results
+
+The RTL design was simulated using Icarus Verilog. The resulting waveform was inspected using GTKWave to verify the controller's state transitions and traffic light output sequence.
+
+### Waveform
+
+![Traffic Light Controller Simulation](screenshots/traffic_light_waveform.png)
+
+## Project Documentation
+
+Refer to the complete project report in the `docs/` directory.
+
+## Source Code
+
+- RTL Design: `rtl/traffic_light_controller2.v`
+- Testbench: `testbench/traffic_light_tb.v`
+
 ## Project Structure
 - `rtl/` – RTL source code
 - `testbench/` – Verilog testbench
-- `screenshots/` – Simulation waveform evidence
-- `docs/` – Project documentation
+- `GTKWave sim traffic light controller.png` – Simulation waveform evidence
+- `repo.pdf` – Project documentation
 
 ## Learning Outcomes
 - Practical understanding of FSM design.
@@ -41,8 +58,8 @@ Simulation was performed using Icarus Verilog, and signal waveforms were analyse
 - Functional verification and waveform analysis.
 
 ## Author
+
 Harsh Sharma  
 B.Tech – Electronics and Communication Engineering  
 MPUAT, Udaipur
 
-**Project Type:** Independent Technical Project
