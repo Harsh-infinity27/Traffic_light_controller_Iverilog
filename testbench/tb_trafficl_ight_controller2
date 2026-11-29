@@ -1,0 +1,76 @@
+`timescale 1ns/1ps
+
+module tb_traffic_light_controller2;
+
+    reg clk;
+    reg reset;
+
+    wire [2:0] road_A;
+    wire [2:0] road_B;
+
+    traffic_system uut (
+        .clk(clk),
+        .reset(reset),
+        .road_A(road_A),
+        .road_B(road_B)
+    );
+
+    always #5 clk = ~clk;
+
+    task check_lights;
+        input [2:0] expected_A;
+        input [2:0] expected_B;
+        input [80*8:1] state_name;
+
+        begin
+            if (road_A === expected_A && road_B === expected_B)
+                $display("PASS: %0s at time %0t", state_name, $time);
+            else begin
+                $display("FAIL: %0s at time %0t", state_name, $time);
+                $display("Expected A=%b B=%b", expected_A, expected_B);
+                $display("Actual   A=%b B=%b", road_A, road_B);
+                $finish;
+            end
+        end
+    endtask
+
+    initial begin
+        clk = 0;
+        reset = 1;
+
+        repeat (2) @(posedge clk);
+        @(negedge clk);
+        reset = 0;
+
+        #1;
+        check_lights(3'b001, 3'b100, "A GREEN");
+
+        repeat (10) @(posedge clk);
+        #1;
+        check_lights(3'b010, 3'b100, "A YELLOW");
+
+        repeat (3) @(posedge clk);
+        #1;
+        check_lights(3'b100, 3'b001, "B GREEN");
+
+        repeat (10) @(posedge clk);
+        #1;
+        check_lights(3'b100, 3'b010, "B YELLOW");
+
+        repeat (3) @(posedge clk);
+        #1;
+        check_lights(3'b001, 3'b100, "A GREEN AGAIN");
+
+        $display("--------------------------------");
+        $display("ALL TESTS PASSED!");
+        $display("--------------------------------");
+
+        $finish;
+    end
+
+    initial begin
+        $dumpfile("traffic_light.vcd");
+        $dumpvars(0, tb_traffic_light_controller2);
+    end
+
+endmodule
