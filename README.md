@@ -34,11 +34,11 @@ The RTL design was simulated using Icarus Verilog. The resulting waveform was in
 
 ### Simulation Waveform
 
-![Traffic Light Controller Simulation](GTKWave%20sim%20traffic%20light%20controller.png)
+go to screenshots folder
 
 ## Project Documentation
 
-[View Complete Project Report](repo.pdf)
+go to docs folder then repo.pdf
 
 ## Source Code
 
