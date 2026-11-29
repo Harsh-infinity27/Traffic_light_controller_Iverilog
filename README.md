@@ -32,13 +32,13 @@ Simulation was performed using Icarus Verilog, and signal waveforms were analyse
 
 The RTL design was simulated using Icarus Verilog. The resulting waveform was inspected using GTKWave to verify the controller's state transitions and traffic light output sequence.
 
-### Waveform
+### Simulation Waveform
 
-screenshots/GTKWave sim traffic light controller.png
+![Traffic Light Controller Simulation](GTKWave%20sim%20traffic%20light%20controller.png)
 
 ## Project Documentation
 
-Refer to the complete project report in the `docs/` directory.
+[View Complete Project Report](repo.pdf)
 
 ## Source Code
 
